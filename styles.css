@@ -299,6 +299,11 @@ button {
 }
 
 
+button:disabled {
+    cursor: not-allowed;
+}
+
+
 input {
     display: flex;
     position: relative;
@@ -354,10 +359,14 @@ input:focus {
 }
 
 
-.deep:hover {
+.deep:disabled {
+    background-color: color-mix(in srgb, var(--dark-color, var(--dark-white)), black 20%)
+}
+
+
+.deep:not(:disabled):hover {
     background-color: var(--pink);
     color: white;
-    /* scale: 1.025; */
 }
 
 
@@ -377,7 +386,12 @@ input:focus {
 }
 
 
-.deep:hover::before {
+.deep:disabled::before {
+    background-color: color-mix(in srgb, var(--dark-color, var(--white)), black 20%)
+}
+
+
+.deep:hover:not(:disabled)::before {
     background-color: var(--dark-pink);
 }
 
