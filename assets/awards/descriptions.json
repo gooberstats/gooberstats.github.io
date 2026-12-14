@@ -1,0 +1,167 @@
+{
+    "developer": {
+        "description": "Goober Dash Developer",
+        "name": "Developer",
+        "priority": 0
+    },
+    "betatester": {
+        "description": "Goober Dash beta tester!",
+        "name": "Beta Tester",
+        "priority": 1
+    },
+    "dailyx3": {
+        "description": "Play the game 3 days in a row",
+        "name": "Play Streak",
+        "priority": 2
+    },
+    "dailyx7": {
+        "description": "Play the game 7 days in a row",
+        "name": "Week Warrior",
+        "priority": 3
+    },
+    "dailyx30": {
+        "description": "Play the game 30 days in a row",
+        "name": "Hardcore",
+        "priority": 4
+    },
+    "dailyx100": {
+        "description": "Play the game 100 days in a row",
+        "name": "Unfrigginbelievable!",
+        "priority": 5
+    },
+    "finisher": {
+        "description": "Completed a game.",
+        "name": "Finisher",
+        "priority": 6
+    },
+    "finisherx10": {
+        "description": "Completed 10 games.",
+        "name": "Gettin' There",
+        "priority": 7
+    },
+    "finisherx100": {
+        "description": "Completed 100 games.",
+        "name": "The Centurion",
+        "priority": 8
+    },
+    "finisherx1000": {
+        "description": "Completed 1000 games.",
+        "name": "The Millennial",
+        "priority": 9
+    },
+    "finishfirstx1": {
+        "description": "Finished a game in first place",
+        "name": "Finish First!",
+        "priority": 10
+    },
+    "finishfirstx10": {
+        "description": "Finished 10 games in first place",
+        "name": "Finish First x10!",
+        "priority": 11
+    },
+    "finishfirstx100": {
+        "description": "Finished 100 games in first place",
+        "name": "Finish First x100!",
+        "priority": 12
+    },
+    "finishfirstx1000": {
+        "description": "Finished 1000 games in first place",
+        "name": "Finish First x1000!",
+        "priority": 13
+    },
+    "seasonglobalrank1": {
+        "description": "Finished a season in first place globally",
+        "name": "Beast!",
+        "priority": 14
+    },
+    "seasonglobalrank10": {
+        "description": "Finished a season in the top 10 globally",
+        "name": "Top 10!",
+        "priority": 15
+    },
+    "seasonglobalrank50": {
+        "description": "Finished a season in the top 50 globally",
+        "name": "Top 50!",
+        "priority": 16
+    },
+    "seasonglobalrank100": {
+        "description": "Finished a season in the top 100 globally",
+        "name": "Top 100!",
+        "priority": 17
+    },
+    "seasonglobalrank500": {
+        "description": "Finished a season in the top 500 globally",
+        "name": "Top 500!",
+        "priority": 18
+    },
+    "seasonglobalrank1000": {
+        "description": "Finished a season in the top 1000 globally",
+        "name": "Top 1000!",
+        "priority": 19
+    },
+    "seasonglobalrank5000": {
+        "description": "Finished a season in the top 5000 globally",
+        "name": "Top 5000!",
+        "priority": 20
+    },
+    "seasonlocalrank1": {
+        "description": "Finished a season in first place in a country",
+        "name": "Local Beast!",
+        "priority": 21
+    },
+    "seasonlocalrank10": {
+        "description": "Finished a season in the top 10 in a country",
+        "name": "Top 10 Local!",
+        "priority": 22
+    },
+    "seasonlocalrank50": {
+        "description": "Finished a season in the top 50 in a country",
+        "name": "Top 50 Local!",
+        "priority": 23
+    },
+    "seasonlocalrank100": {
+        "description": "Finished a season in the top 100 in a country",
+        "name": "Top 100 Local!",
+        "priority": 24
+    },
+    "seasonlocalrank500": {
+        "description": "Finished a season in the top 500 in a country",
+        "name": "Top 500 Local!",
+        "priority": 25
+    },
+    "seasonlocalrank1000": {
+        "description": "Finished a season in the top 1000 in a country",
+        "name": "Top 1000 Local!",
+        "priority": 26
+    },
+    "seasonlocalrank5000": {
+        "description": "Finished a season in the top 5000 in a country",
+        "name": "Top 5000 Local!",
+        "priority": 27
+    },
+    "winstreakx2": {
+        "description": "Win 2 games in a row.",
+        "name": "Winstreak",
+        "priority": 28
+    },
+    "winstreakx3": {
+        "description": "Win 3 games in a row.",
+        "name": "Trips",
+        "priority": 29
+    },
+    "winstreakx4": {
+        "description": "Win 4 games in a row.",
+        "name": "Quads",
+        "priority": 30
+    },
+    "winstreakx5": {
+        "description": "Win 5 games in a row.",
+        "name": "Friggin Amazing",
+        "priority": 31
+    },
+    "deatheater": {
+        "description": "Die 100 times",
+        "name": "Death Eater",
+        "priority": 32
+    }
+}

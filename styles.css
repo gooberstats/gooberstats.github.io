@@ -43,7 +43,14 @@
 }
 
 
+@font-face {
+    font-family: "Baloo 2";
+    src: url("./assets/baloo2.ttf") format("truetype");
+}
+
+
 html, body {
+    
     width: 100vw;
     height: 100dvh;
     
@@ -57,7 +64,7 @@ html, body {
     font-family: "Baloo 2";
     font-weight: 800;
     font-style: normal;
-    font-size: clamp(14px, min(3dvh, 3dvw), 32px);
+    font-size: clamp(14px, min(3dvh, 3dvw), 24px);
     color: var(--white);
     
     text-shadow: 
@@ -158,6 +165,11 @@ div {
 }
 
 
+.font-subtitle.font-subtitle {
+    font-size: 1.25rem;
+}
+
+
 .font-description.font-description {
     font-size: 0.8rem;
 }
@@ -165,6 +177,33 @@ div {
 
 .horizontal {
     flex-direction: row;
+}
+
+
+.text-left {
+    text-align: left;
+}
+
+
+.text-left span {
+    text-align: left;
+}
+
+
+.text-right {
+    text-align: right;
+}
+
+
+.text-right span {
+    text-align: right;
+}
+
+
+span {
+    display: block;
+    line-height: 1.25;
+    white-space: nowrap;
 }
 
 
@@ -178,6 +217,11 @@ div {
 }
 
 
+.full-width > * {
+    width: 100%;
+}
+
+
 .square.square {
     width: auto;
     aspect-ratio: 1 / 1;
@@ -185,7 +229,14 @@ div {
 }
 
 
-#home {
+.square img {
+    max-width: 3rem;
+    justify-content: center;
+    z-index: 1;
+}
+
+
+#home, #players {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -224,7 +275,7 @@ div {
 
 .panel > :first-child {
     position: absolute;
-    top: 0;
+    top: 0.5rem;
     z-index: 1;
 }
 
@@ -298,6 +349,8 @@ input:focus {
     border-radius: 1rem;
     
     touch-action: manipulation;
+    
+    transition: all ease 0.05s;
 }
 
 
@@ -308,7 +361,7 @@ input:focus {
 }
 
 
-.deep::after {
+.deep::before {
     content: "";
     position: absolute;
     
@@ -322,12 +375,12 @@ input:focus {
 }
 
 
-.deep:hover::after {
+.deep:hover::before {
     background-color: var(--dark-pink);
 }
 
 
-.deep > img {
+.deep > .icon {
     width: 2rem;
     height: 2rem;
     
@@ -337,18 +390,16 @@ input:focus {
     
     -webkit-mask: var(--icon) no-repeat center / contain;
     mask: var(--icon) no-repeat center / contain;
-    
-    z-index: 1;
 }
 
 
-.deep:not(.square) > img {
+.deep:not(.square) > .icon {
     position: absolute;
     left: 0.5rem;
 }
 
 
-.deep:hover img {
+.deep:hover > .icon {
     background-color: white;
 }
 
@@ -356,7 +407,6 @@ input:focus {
 .deep span {
     font-size: 1.25rem;
     translate: 0 -0.25rem;
-    z-index: 1;
 }
 
 
@@ -368,4 +418,82 @@ input:focus {
 #home .deep > :nth-child(3) {
     font-size: 0.75rem;
     translate: 0 -0.25rem;
+}
+
+
+#players-award-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: 1rem;
+}
+
+
+.award {
+    position: relative;
+    
+    min-width: 3rem;
+    min-height: 3rem;
+    max-width: 3rem;
+    max-height: 3rem;
+    
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    background-color: var(--dark-blue);
+}
+
+
+.award img {
+    position: absolute;
+    
+    min-width: 3.25rem;
+    max-width: 3.25rem;
+    max-height: 3.25rem;
+}
+
+
+.award span {
+    position: absolute;
+    background-color: var(--white);
+    
+    color: var(--dark-blue);
+    text-shadow: none;
+    
+    border-radius: 1rem;
+    
+    min-width: 1rem;
+    min-height: 1rem;
+    max-height: 1rem;
+    padding-left: 0.2rem;
+    padding-right: 0.2rem;
+    
+    text-align: center;
+    
+    outline: 0.2rem var(--dark-blue) solid;
+    bottom: -0.5rem;
+}
+
+
+#players-past-seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
+}
+
+
+#players-past-seasons-grid .square {
+    min-width: 6rem;
+    min-height: 6rem;
+}
+
+
+#players-past-seasons-grid img {
+    max-width: 2rem;
+    max-height: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+
+#players-past-seasons-grid span {
+    font-size: 0.8rem;
+    margin-bottom: -0.25rem;
 }
