@@ -372,6 +372,8 @@ input:focus {
     background-color: var(--color, var(--white));
     
     border-radius: 1rem;
+    
+    transition: all ease 0.05s;
 }
 
 
