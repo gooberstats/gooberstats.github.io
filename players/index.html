@@ -13,9 +13,9 @@
                 <span class="font-title">User ID or Username</span>
                 
                 <div class="horizontal full-width">
-                    <input class="full-width font-description" type="text" placeholder="User ID or Username here..." value="00000000-0000-0000-0000-000000000001">
+                    <input id="players-user-id-or-username" class="full-width font-description" type="text" placeholder="User ID or Username here..." value="00000000-0000-0000-0000-000000000001">
                     
-                    <button class="deep square">
+                    <button id="players-search" class="deep square">
                         <img class="icon" style="--icon: url('assets/icons/search.png')">
                     </button>
                 </div>
@@ -24,13 +24,11 @@
                 
                 <span class="font-title">Results</span>
                 
-                <button class="deep full-width"><span>Winterpixel</span></button>
-                <button class="deep full-width"><span>Winterpixel</span></button>
-                <button class="deep full-width"><span>Winterpixel</span></button>
+                <div id="players-results-list" class="full-width"></div>
             </div>
             
             <div class="panel">
-                <span class="font-title">Winterpixel</span>
+                <span class="font-title">Player Stats</span>
                 
                 <span class="font-subtitle">Info</span>
                 <div class="full-width horizontal">
@@ -54,20 +52,20 @@
                     </div>
                     
                     <div class="full-width text-left no-gap font-description">
-                        <span id="players-username">Winterpixel</span>
-                        <span id="players-display-name">Winterpixel</span>
-                        <span id="players-user-id">00000000-0000-0000-0000-000000000001</span>
-                        <span id="players-level">11</span>
-                        <span id="players-create-time">3 years ago</span>
-                        <span id="players-current-winstreak">0</span>
-                        <span id="players-highest-winstreak">4</span>
-                        <span id="players-games">520</span>
-                        <span id="players-wins">75</span>
-                        <span id="players-winrate">14.42%</span>
-                        <span id="players-deaths">1419</span>
-                        <span id="players-deathrate">2.73 / Game</span>
-                        <span id="players-best-rank">368 (S1 C52)</span>
-                        <span id="players-best-crowns">52 (S1 R368)</span>
+                        <span id="players-username">-</span>
+                        <span id="players-display-name">-</span>
+                        <span id="players-user-id">-</span>
+                        <span id="players-level">-</span>
+                        <span id="players-create-time">-</span>
+                        <span id="players-current-winstreak">-</span>
+                        <span id="players-highest-winstreak">-</span>
+                        <span id="players-games">-</span>
+                        <span id="players-wins">-</span>
+                        <span id="players-winrate">-</span>
+                        <span id="players-deaths">-</span>
+                        <span id="players-deathrate">-</span>
+                        <span id="players-best-rank">-</span>
+                        <span id="players-best-crowns">-</span>
                         <span id="players-world-records">-</span>
                         <span id="players-certified-maps">-</span>
                     </div>
@@ -77,41 +75,16 @@
                 
                 <span class="font-subtitle">Awards / Badges / Medals</span>
                 
-                <div id="players-award-grid">
-                    <div class="award"><img src="/assets/awards/developer.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/betatester.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/dailyx3.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/dailyx7.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/finisher.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/finisherx10.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/finisherx100.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/finishfirstx1.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/finishfirstx10.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/seasonglobalrank500.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/seasonglobalrank1000.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/seasonglobalrank5000.png"><span>x4</span></div>
-                    <div class="award"><img src="/assets/awards/seasonlocalrank500.png"><span>x4</span></div>
-                    <div class="award"><img src="/assets/awards/seasonlocalrank1000.png"><span>x4</span></div>
-                    <div class="award"><img src="/assets/awards/seasonlocalrank5000.png"><span>x4</span></div>
-                    <div class="award"><img src="/assets/awards/winstreakx2.png"><span>x13</span></div>
-                    <div class="award"><img src="/assets/awards/winstreakx3.png"><span>x3</span></div>
-                    <div class="award"><img src="/assets/awards/winstreakx4.png"><span>x1</span></div>
-                    <div class="award"><img src="/assets/awards/deatheater.png"><span>x1</span></div>
-                </div>
+                <div id="players-award-grid"></div>
                 
                 <hr>
                 
                 <span class="font-subtitle">Past Seasons</span>
                 
-                <div id="players-past-seasons-grid">
-                    <button class="deep square"><img src="/assets/awards/seasonglobalrank5000.png"><span>Season 78</span><span>1272nd place</span><span>2 crowns</span></button>
-                    <button class="deep square"><img src="/assets/awards/seasonglobalrank5000.png"><span>Season 9</span><span>2883rd place</span><span>8 crowns</span></button>
-                    <button class="deep square"><img src="/assets/awards/seasonglobalrank5000.png"><span>Season 8</span><span>7332nd place</span><span>2 crowns</span></button>
-                    <button class="deep square"><img src="/assets/awards/seasonglobalrank5000.png"><span>Season 4</span><span>6195th place</span><span>2 crowns</span></button>
-                    <button class="deep square"><img src="/assets/awards/seasonglobalrank5000.png"><span>Season 2</span><span>2450th place</span><span>8 crowns</span></button>
-                    <button class="deep square" style="--color: var(--yellow); --dark-color: var(--dark-yellow)"><img src="/assets/awards/seasonglobalrank1000.png"><span>Season 1</span><span>368th place</span><span>52 crowns</span></button>
-                </div>
+                <div id="players-past-seasons-grid"></div>
             </div>
         </div>
+        
+        <script src="players.js" type="module"></script>
     </body>
 </html>
