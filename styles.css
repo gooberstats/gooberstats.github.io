@@ -36,6 +36,10 @@
     /* Unused */
     --pink2: #ff5ad7;
     --dark-pink2: #a71d79;
+    
+    /* Panel */
+    --panel: #1b3469;
+    --dark-panel: #12254b;
 }
 
 
@@ -57,20 +61,20 @@ html, body {
     color: var(--white);
     
     text-shadow: 
-    -0.06rem -0.06rem 0 var(--dark-blue),
-     0.06rem -0.06rem 0 var(--dark-blue),
-    -0.06rem  0.06rem 0 var(--dark-blue),
-     0.06rem  0.06rem 0 var(--dark-blue),
-    -0.06rem  0rem    0 var(--dark-blue),
-     0.06rem  0rem    0 var(--dark-blue),
-     0rem    -0.06rem 0 var(--dark-blue),
-     0rem     0.06rem 0 var(--dark-blue);
+    -0.1rem -0.1rem 0 var(--dark-blue),
+     0.1rem -0.1rem 0 var(--dark-blue),
+    -0.1rem  0.1rem 0 var(--dark-blue),
+     0.1rem  0.1rem 0 var(--dark-blue),
+    -0.1rem  0rem    0 var(--dark-blue),
+     0.1rem  0rem    0 var(--dark-blue),
+     0rem    -0.1rem 0 var(--dark-blue),
+     0rem     0.1rem 0 var(--dark-blue);
 }
 
 
 body > div {
-    min-width: 18rem;
-    max-width: 18rem;
+    min-width: 24rem;
+    max-width: 24rem;
 }
 
 
@@ -149,12 +153,12 @@ div {
 }
 
 
-.font-title {
-    font-size: 2rem;
+.font-title.font-title {
+    font-size: 1.5rem;
 }
 
 
-.font-description {
+.font-description.font-description {
     font-size: 0.8rem;
 }
 
@@ -166,6 +170,18 @@ div {
 
 .no-gap {
     gap: 0;
+}
+
+
+.full-width.full-width {
+    width: 100%;
+}
+
+
+.square.square {
+    width: auto;
+    aspect-ratio: 1 / 1;
+    justify-content: center;
 }
 
 
@@ -181,11 +197,58 @@ div {
 }
 
 
-input {
+.panel {
+    position: relative;
+    width: 100%;
+    background-color: var(--panel);
+    padding-top: 4rem;
+    padding-bottom: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border-radius: 1rem;
+    
+    outline: 0.3rem var(--dark-panel) solid;
+}
+
+
+.panel::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 3rem;
+    background-color: var(--dark-panel);
+    border-radius: 1rem 1rem 0 0;
+}
+
+
+.panel > :first-child {
+    position: absolute;
+    top: 0;
+    z-index: 1;
+}
+
+
+hr {
+    width: 100%;
+    border-top: 0.2rem solid var(--white);
+    border-radius: 1rem;
+}
+
+
+button, input {
     font-family: inherit;
     font-size: inherit;
     border-style: none;
-    
+}
+
+
+button {
+    cursor: pointer;
+}
+
+
+input {
     display: flex;
     position: relative;
     
@@ -209,10 +272,12 @@ input {
 }
 
 
+input:focus {
+    outline-color: var(--dark-pink);
+}
+
+
 .deep {
-    font-family: inherit;
-    border-style: none;
-    
     display: flex;
     position: relative;
     
@@ -277,7 +342,13 @@ input {
 }
 
 
-.deep:hover > :nth-child(1) {
+.deep:not(.square) > img {
+    position: absolute;
+    left: 0.5rem;
+}
+
+
+.deep:hover img {
     background-color: white;
 }
 
