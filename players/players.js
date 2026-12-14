@@ -1,5 +1,5 @@
-import { client } from "/client.js";
-import { percent, decimal, isValidUuid, rankImage } from "/helper.js";
+import { client } from "../client.js";
+import { percent, decimal, isValidUuid, rankImage } from "../helper.js";
 
 
 const userIdOrUsernameInput = document.getElementById("players-user-id-or-username");
