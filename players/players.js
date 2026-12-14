@@ -90,7 +90,7 @@ const developerUuids = [
     "4fe69bd2-4293-435d-bef1-c405688ee6d8", // TEKNO
 ];
 
-const awardDescriptions = await (await fetch("/assets/awards/descriptions.json")).json();
+const awardDescriptions = await (await fetch("../assets/awards/descriptions.json")).json();
 
 
 async function showPlayerInfo(userId) {
