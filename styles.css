@@ -135,7 +135,7 @@ body > div {
     
     z-index: -1;
     
-    animation: move 6s linear forwards infinite;
+    animation: move 15s linear forwards infinite;
 }
 
 
