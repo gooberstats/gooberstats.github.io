@@ -162,7 +162,7 @@ async function showPlayerInfo(userId) {
         }
         
         recordButton.innerHTML = `
-            <img src="/assets/awards/seasonglobal${rankImage(record["rank"])}.png">
+            <img src="../assets/awards/seasonglobal${rankImage(record["rank"])}.png">
             <span>Season ${record["season"]}</span>
             <span>${record["rank"]} place</span>
             <span>${record["score"]} crowns</span>
@@ -178,7 +178,7 @@ function createAward(awardName, awardData) {
     award.className = "award";
     
     award.innerHTML = `
-        <img src="/assets/awards/${awardName}.png">
+        <img src="../assets/awards/${awardName}.png">
         <span>x${awardData["count"]}</span>
     `;
     
