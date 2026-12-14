@@ -53,7 +53,7 @@ html, body {
     font-family: "Baloo 2";
     font-weight: 800;
     font-style: normal;
-    font-size: clamp(14px, 3dvh, 32px);
+    font-size: clamp(14px, min(3dvh, 3dvw), 32px);
     color: var(--white);
     
     text-shadow: 
@@ -82,34 +82,60 @@ body > div {
     
     left: 0;
     
+    background-image: linear-gradient(#31223c 0%, #e35277 54.3186%, #ffa1a1 100%);
+    background-repeat: repeat;
+    
     pointer-events: none;
     
-    z-index: -1;
+    z-index: -3;
 }
 
 
-#background #gradient {
-    background: linear-gradient(
-        #31223c 0%,
-        #e35277 54.3186%,
-        #ffa1a1 100%
-    )
-}
-
-
-#background #pattern {
-    background-repeat: repeat;
-    opacity: 0.1;
-}
-
-
-#background div {
+#background::before {
+    content: "";
     position: absolute;
-    background-image: var(--image);
-    background-repeat: repeat-x;
     
-    width: 100%;
-    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    
+    left: 0;
+    
+    background-image: url("assets/background/tiling_background2.png");
+    background-repeat: repeat;
+    
+    opacity: 0.1;
+    
+    z-index: -2;
+}
+
+
+#background::after {
+    content: "";
+    position: absolute;
+    
+    min-width: 200%;
+    min-height: 100%;
+    
+    left: -100%;
+    
+    background-image: url("assets/background/clouds.png"), url("assets/background/horizon-x.png");
+    background-position: top center, bottom center;
+    background-repeat: repeat-x, repeat-x;
+    
+    z-index: -1;
+    
+    animation: move 6s linear forwards infinite;
+}
+
+
+@keyframes move {
+    from {
+        background-position: 0px top, 0px bottom;
+    }
+
+    to {
+        background-position: 1024px top, 512px bottom;
+    }
 }
 
 
@@ -236,10 +262,7 @@ input {
 }
 
 
-.deep > :nth-child(1) {
-    position: absolute;
-    left: 0.5rem;
-    
+.deep > img {
     width: 2rem;
     height: 2rem;
     
