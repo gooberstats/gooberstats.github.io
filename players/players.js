@@ -128,7 +128,7 @@ async function showPlayerInfo(userId) {
         const highestRankRecord = records.reduce((record, current) => record["rank"] > current["rank"] ? current : record);
         bestRankLabel.textContent = `${highestRankRecord["rank"]} (S${highestRankRecord["season"]} C${highestRankRecord["score"]})`;
         
-        const highestCrownsRecord = records.reduce((record, current) => record["score"] > current["score"] ? current : record);
+        const highestCrownsRecord = records.reduce((record, current) => record["score"] < current["score"] ? current : record);
         bestCrownsLabel.textContent = `${highestCrownsRecord["score"]} (S${highestCrownsRecord["season"]} R${highestCrownsRecord["rank"]})`;
     } else {
         bestRankLabel.textContent = "-";
