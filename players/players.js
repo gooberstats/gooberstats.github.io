@@ -109,7 +109,7 @@ const rarityLookup = {
     "legendary": "#ff8950",
 };
 
-const developerUuids = [
+const developerUserIds = [
     "00000000-0000-0000-0000-000000000001", // Winterpixel
     "fedba0ba-d288-41b6-9056-f0bca6ce9faf", // Typixel
     "4fe69bd2-4293-435d-bef1-c405688ee6d8", // TEKNO
@@ -185,7 +185,7 @@ async function showPlayerInfo(userId) {
     generateGoober(gooberCanvas, skin["hat"], skin["suit"], skin["hand"], skin["color"]);
 
     awardGrid.replaceChildren([]);
-    if (developerUuids.includes(user["id"])) {
+    if (developerUserIds.includes(user["id"])) {
         awardGrid.appendChild(createAward("developer", { "count": 1 }));
     }
     
