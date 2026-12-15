@@ -64,7 +64,7 @@ html, body {
     font-family: "Baloo 2";
     font-weight: 800;
     font-style: normal;
-    font-size: clamp(14px, min(3dvh, 3dvw), 24px);
+    font-size: clamp(14px, min(3dvh, 3dvw), 20px);
     color: var(--white);
     
     text-shadow: 
@@ -397,7 +397,7 @@ input:focus {
     
     touch-action: manipulation;
     
-    transition: all ease 0.05s;
+    transition: background-color ease 0.05s, color ease 0.05s;
 }
 
 
@@ -424,7 +424,7 @@ input:focus {
     
     border-radius: 1rem;
     
-    transition: all ease 0.05s;
+    transition: background-color ease 0.05s, color ease 0.05s;
 }
 
 
@@ -479,6 +479,20 @@ input:focus {
 }
 
 
+#players-goober-container {
+    position: relative;
+}
+
+
+#players-download-goober {
+    position: absolute;
+    top: 0;
+    left: 0;
+    
+    margin: 0.5rem;
+}
+
+
 #players-award-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -497,6 +511,11 @@ input:focus {
     border-radius: 50%;
     aspect-ratio: 1 / 1;
     background-color: var(--dark-blue);
+}
+
+
+.award:hover {
+    outline: 0.2rem var(--dark-pink) solid;
 }
 
 

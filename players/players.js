@@ -1,4 +1,5 @@
 import { client } from "../client.js";
+import { generateGoober } from "../goober.js";
 import { percent, decimal, isValidUuid, rankImage } from "../helper.js";
 
 
@@ -89,8 +90,24 @@ const bestCrownsLabel = document.getElementById("players-best-crowns");
 const worldRecordsLabel = document.getElementById("players-world-records");
 const certifiedMapsLabel = document.getElementById("players-certified-maps");
 
+const hatLabel = document.getElementById("players-hat");
+const suitLabel = document.getElementById("players-suit");
+const handLabel = document.getElementById("players-hand");
+const colorLabel = document.getElementById("players-color");
+
+const gooberCanvas = document.getElementById("players-goober");
+const downloadGooberButton = document.getElementById("players-download-goober")
+
 const awardGrid = document.getElementById("players-award-grid");
+
 const pastSeasonsGrid = document.getElementById("players-past-seasons-grid");
+
+const rarityLookup = {
+    "common": "#75a7e0",
+    "rare": "#99ff91",
+    "epic": "#c786f5",
+    "legendary": "#ff8950",
+};
 
 const developerUuids = [
     "00000000-0000-0000-0000-000000000001", // Winterpixel
@@ -146,6 +163,27 @@ async function showPlayerInfo(userId) {
     // worldRecordsLabel.textContent = user["world_records"];
     // certifiedMapsLabel.textContent = user["certified_maps"];
     
+    const cosmetics = client.config["cosmetics"];
+    const skin = user["skin"];
+    
+    const hat = cosmetics[skin["hat"]];
+    hatLabel.textContent = hat["name"];
+    hatLabel.style.color = rarityLookup[hat["rarity"]] ?? "#75a7e0";
+    
+    const suit = cosmetics[skin["suit"]];
+    suitLabel.textContent = suit["name"];
+    suitLabel.style.color = rarityLookup[suit["rarity"]] ?? "#75a7e0";
+    
+    const hand = cosmetics[skin["hand"]];
+    handLabel.textContent = hand["name"];
+    handLabel.style.color = rarityLookup[hand["rarity"]] ?? "#75a7e0";
+    
+    const color = cosmetics[skin["color"]];
+    colorLabel.textContent = color["name"];
+    colorLabel.style.color = rarityLookup[color["rarity"]] ?? "#75a7e0";
+    
+    generateGoober(gooberCanvas, skin["hat"], skin["suit"], skin["hand"], skin["color"]);
+
     awardGrid.replaceChildren([]);
     if (developerUuids.includes(user["id"])) {
         awardGrid.appendChild(createAward("developer", { "count": 1 }));
@@ -191,5 +229,19 @@ function createAward(awardName, awardData) {
         <span class="hover-text font-description">${awardDescriptions[awardName]["description"]}</span>
     `;
     
-    return award
+    return award;
 }
+
+
+generateGoober(gooberCanvas);
+
+
+downloadGooberButton.onclick = function(event) {
+    const dataUrl = gooberCanvas.toDataURL("image/png");
+    const link = document.createElement("a");
+    
+    link.href = dataUrl;
+    link.download = "goober.png";
+    
+    link.click();
+};
