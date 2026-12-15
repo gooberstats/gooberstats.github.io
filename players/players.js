@@ -20,6 +20,12 @@ userIdOrUsernameInput.oninput = function(event) {
 
 
 searchButton.onclick = async function(event) {
+    if (searchButton.disabled) {
+        return;
+    }
+    
+    searchButton.disabled = true;
+    
     let users = {};
     
     if (isValidUuid(userIdOrUsernameInput.value)) {
@@ -58,6 +64,8 @@ searchButton.onclick = async function(event) {
             showPlayerInfo(userId);
         };
     }
+    
+    searchButton.disabled = false;
 };
 
 
