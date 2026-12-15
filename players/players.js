@@ -96,7 +96,7 @@ const handLabel = document.getElementById("players-hand");
 const colorLabel = document.getElementById("players-color");
 
 const gooberCanvas = document.getElementById("players-goober");
-const downloadGooberButton = document.getElementById("players-download-goober")
+const downloadGooberButton = document.getElementById("players-download-goober");
 
 const awardGrid = document.getElementById("players-award-grid");
 

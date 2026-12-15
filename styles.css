@@ -276,7 +276,7 @@ span {
 }
 
 
-#home, #players {
+#home, #players, #goober-maker {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -479,12 +479,12 @@ input:focus {
 }
 
 
-#players-goober-container {
+.goober-container {
     position: relative;
 }
 
 
-#players-download-goober {
+#players-download-goober, #goober-maker-download-goober {
     position: absolute;
     top: 0;
     left: 0;
@@ -573,4 +573,29 @@ input:focus {
 #players-past-seasons-grid span {
     font-size: 0.8rem;
     margin-bottom: -0.25rem;
+}
+
+
+.goober-maker-cosmetic-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+}
+
+
+.card {
+    position: relative;
+    background-color: transparent;
+    padding: 0;
+}
+
+
+.card > :first-child {
+    width: 4rem;
+}
+
+
+.card > :nth-child(2), .card > :nth-child(3) {
+    position: absolute;
+    width: 100%;
+    inset: 0;
 }

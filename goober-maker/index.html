@@ -1,0 +1,81 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+    
+    <body>
+        <div id="background"></div>
+        
+        <div id="goober-maker">
+            <div class="horizontal full-width">
+                <span class="font-title">Goober Maker</span>
+                
+                <a class="deep square" href="..">
+                    <img class="icon" style="--icon: url('assets/icons/back.png')">
+                </a>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Skin</span>
+                
+                <span class="font-subtitle">Skin</span>
+                
+                <div class="full-width horizontal">
+                    <div class="full-width text-right no-gap font-description">
+                        <span>Hat</span>
+                        <span>Suit</span>
+                        <span>Hand</span>
+                        <span>Color</span>
+                        <span>Eyes</span>
+                    </div>
+                    
+                    <div class="full-width text-left no-gap font-description">
+                        <span id="goober-maker-hat">-</span>
+                        <span id="goober-maker-suit">-</span>
+                        <span id="goober-maker-hand">-</span>
+                        <span id="goober-maker-color">-</span>
+                        <span id="goober-maker-eyes">-</span>
+                    </div>
+                </div>
+                
+                <div class="goober-container" class="full-width">
+                    <canvas id="goober-maker-goober"></canvas>
+                    
+                    <button id="goober-maker-download-goober" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/download.png')">
+                    </button>
+                </div>
+                
+                <hr>
+                
+                <span class="font-subtitle">Cosmetics</span>
+                
+                <div class="horizontal">
+                    <button id="goober-maker-hat-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/hat.png')">
+                    </button>
+                    
+                    <button id="goober-maker-suit-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/suit.png')">
+                    </button>
+                    
+                    <button id="goober-maker-hand-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/sword.png')">
+                    </button>
+                    
+                    <button id="goober-maker-color-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/sparkle.png')">
+                    </button>
+                    
+                    <button id="goober-maker-eyes-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/face.png')">
+                    </button>
+                </div>
+                
+                <div id="goober-maker-cosmetic-lists"></div>
+            </div>
+        </div>
+        
+        <script src="goober-maker.js" type="module"></script>
+    </body>
+</html>
