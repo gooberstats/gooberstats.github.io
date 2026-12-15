@@ -143,8 +143,8 @@ async function showPlayerInfo(userId) {
         bestCrownsLabel.textContent = "-";
     }
     
-    // worldRecordsLabel.textContent     = user["world_records"];
-    // certifiedMapsLabel.textContent    = user["certified_maps"];
+    // worldRecordsLabel.textContent = user["world_records"];
+    // certifiedMapsLabel.textContent = user["certified_maps"];
     
     awardGrid.replaceChildren([]);
     if (developerUuids.includes(user["id"])) {
@@ -183,11 +183,12 @@ async function showPlayerInfo(userId) {
 
 function createAward(awardName, awardData) {
     const award = document.createElement("div");
-    award.className = "award";
+    award.className = "award hoverable";
     
     award.innerHTML = `
         <img src="../assets/awards/${awardName}.png">
         <span>x${awardData["count"]}</span>
+        <span class="hover-text font-description">${awardDescriptions[awardName]["description"]}</span>
     `;
     
     return award

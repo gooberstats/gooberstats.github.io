@@ -236,6 +236,46 @@ span {
 }
 
 
+.hoverable {
+    position: relative;
+    display: inline-flex;
+}
+
+
+.hover-text.hover-text {
+    pointer-events: none;
+    opacity: 0;
+    background-color: var(--white);
+    
+    position: absolute;
+    z-index: 1;
+    gap: 0;
+    
+    border-radius: 0.5rem;
+    
+    bottom: 150%;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    width: 9rem;
+    max-width: 9rem;
+    min-height: 0.5rem;
+    
+    padding: 0.25rem;
+    text-align: center;
+    text-wrap: stable;
+    
+    line-height: 0.75;
+    
+    transition: opacity ease 0.1s;
+}
+
+
+.hoverable:hover .hover-text {
+    opacity: 1;
+}
+
+
 #home, #players {
     display: flex;
     flex-direction: column;
