@@ -364,6 +364,8 @@ input {
     outline: 0.15rem solid var(--blue);
     border-radius: 1rem;
     
+    text-align: center;
+    
     touch-action: manipulation;
 }
 
