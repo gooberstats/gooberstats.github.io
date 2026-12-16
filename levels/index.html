@@ -1,0 +1,137 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+    
+    <body>
+        <div id="background"></div>
+        
+        <div id="levels">
+            <div class="horizontal full-width">
+                <span class="font-title">Levels</span>
+                
+                <a class="deep square" href="..">
+                    <img class="icon" style="--icon: url('assets/icons/back.png')">
+                </a>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Level Browser</span>
+                
+                <div class="horizontal">
+                    <button id="levels-top-rated-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/cool-thumbs-up.png')">
+                    </button>
+                    
+                    <button id="levels-most-favorited-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/heart.png')">
+                    </button>
+                    
+                    <button id="levels-new-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/sparkle.png')">
+                    </button>
+                    
+                    <button id="levels-certified-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/certified.png')">
+                    </button>
+                    
+                    <button id="levels-search-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/search.png')">
+                    </button>
+                </div>
+                
+                <select id="levels-time-range" class="full-width" style="display: none;">
+                    <option value="all">All Time</option>
+                    <option value="day">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+                
+                <div id="levels-search-query" class="horizontal full-width" style="display: none;">
+                    <input id="levels-search-query-input" class="full-width" type="text" placeholder="Query">
+                
+                    <button id="levels-search-query-button" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/search.png')">
+                    </button>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Results</span>
+                
+                <div class="horizontal full-width">
+                    <button id="levels-sort-name" class="sort">
+                        <span>Name</span>
+                        <img src="../assets/icons/down.png">
+                    </button>
+                    
+                    <button id="levels-sort-time" class="sort">
+                        <span>Time</span>
+                        <img src="../assets/icons/down.png">
+                    </button>
+                    
+                    <button id="levels-sort-like" class="sort">
+                        <span>Like</span>
+                        <img src="../assets/icons/down.png">
+                    </button>
+                </div>
+                
+                <input id="levels-filter" class="full-width font-title" type="text" placeholder="Filter">
+                
+                <hr>
+                
+                <div id="levels-results" class="full-width"></div>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Level Info</span>
+                
+                <div class="horizontal full-width">
+                    <div class="full-width text-right no-gap font-description">
+                        <span>Name</span>
+                        <span>Level ID</span>
+                        <span>Creator</span>
+                        <span>Creator User ID</span>
+                        <span>Last Updated</span>
+                        <span>Player Count</span>
+                        <span>Theme</span>
+                        <span>Status</span>
+                        <span>Game Mode</span>
+                        <span>Rating</span>
+                        <span>Rating Count</span>
+                    </div>
+                    
+                    <div class="full-width text-left no-gap font-description">
+                        <span id="goober-maker-name">-</span>
+                        <span id="goober-maker-level-id">-</span>
+                        <span id="goober-maker-creator">-</span>
+                        <span id="goober-maker-creator-user-id">-</span>
+                        <span id="goober-maker-last-updated">-</span>
+                        <span id="goober-maker-player-count">-</span>
+                        <span id="goober-maker-theme">-</span>
+                        <span id="goober-maker-status">-</span>
+                        <span id="goober-maker-game-mode">-</span>
+                        <span id="goober-maker-rating">-</span>
+                        <span id="goober-maker-rating-count">-</span>
+                    </div>
+                </div>
+                
+                <div class="horizontal full-width">
+                    <a id="goober-maker-time-trial-anchor" class="deep" aria-disabled="true">
+                        <span>Time Trial</span>
+                    </a>
+                    
+                    <a id="goober-maker-creator-anchor" class="deep" aria-disabled="true">
+                        <span>Creator</span>
+                    </a>
+                    
+                    <a id="goober-maker-play-anchor" target="_blank" class="deep" aria-disabled="true">
+                        <span>Play</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <script src="levels.js" type="module"></script>
+    </body>
+</html>

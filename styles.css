@@ -40,6 +40,18 @@
     /* Panel */
     --panel: #1b3469;
     --dark-panel: #12254b;
+    
+    /* Level */
+    --level-border: #3a65a3;
+    --level: #002b57;
+    --level-hover: #004d99;
+    --level-pressed: #004080;
+    
+    --positive: #8fffb1;
+    --medium: #efff80;
+    --negative: #ff7393;
+    
+    --light-blue: #90befb;
 }
 
 
@@ -50,7 +62,6 @@
 
 
 html, body {
-    
     width: 100vw;
     height: 100dvh;
     
@@ -76,12 +87,29 @@ html, body {
      0.1rem  0rem    0 var(--dark-blue),
      0rem    -0.1rem 0 var(--dark-blue),
      0rem     0.1rem 0 var(--dark-blue);
+     
+     -webkit-font-smoothing: antialiased;
+     -moz-osx-font-smoothing: grayscale;
 }
 
 
 body > div {
-    min-width: 24rem;
-    max-width: 24rem;
+    min-width: 28rem;
+    max-width: 28rem;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    gap: 1rem;
+    
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+
+* {
+    scrollbar-width: thin;
 }
 
 
@@ -276,18 +304,6 @@ span {
 }
 
 
-#home, #players, #goober-maker {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    
-    gap: 1rem;
-    
-    margin-top: 3rem;
-    margin-bottom: 3rem;
-}
-
-
 .panel {
     position: relative;
     width: 100%;
@@ -334,17 +350,17 @@ button, input {
 }
 
 
-button {
+button, a {
     cursor: pointer;
 }
 
 
-button:disabled {
+button:disabled, a[aria-disabled="true"] {
     cursor: not-allowed;
 }
 
 
-input {
+input, select {
     display: flex;
     position: relative;
     
@@ -370,8 +386,17 @@ input {
 }
 
 
-input:focus {
+input:focus, select:hover {
     outline-color: var(--dark-pink);
+}
+
+
+select {
+    font-family: inherit;
+    font-size: 1.5rem;
+    
+    padding-top: 1rem;
+    padding-bottom: 1rem;
 }
 
 
@@ -401,17 +426,6 @@ input:focus {
 }
 
 
-.deep:disabled {
-    background-color: color-mix(in srgb, var(--dark-color, var(--dark-white)), black 20%)
-}
-
-
-.deep:not(:disabled):hover {
-    background-color: var(--pink);
-    color: white;
-}
-
-
 .deep::before {
     content: "";
     position: absolute;
@@ -428,12 +442,23 @@ input:focus {
 }
 
 
-.deep:disabled::before {
+.deep:disabled, .deep[aria-disabled="true"] {
+    background-color: color-mix(in srgb, var(--dark-color, var(--dark-white)), black 20%)
+}
+
+
+.deep:disabled::before, .deep[aria-disabled="true"]::before {
     background-color: color-mix(in srgb, var(--dark-color, var(--white)), black 20%)
 }
 
 
-.deep:hover:not(:disabled)::before {
+.deep:not(:disabled):not([aria-disabled="true"]):hover {
+    background-color: var(--pink);
+    color: white;
+}
+
+
+.deep:not(:disabled):not([aria-disabled="true"]):hover::before {
     background-color: var(--dark-pink);
 }
 
@@ -598,4 +623,170 @@ input:focus {
     position: absolute;
     width: 100%;
     inset: 0;
+}
+
+
+.sort {
+    display: flex;
+    position: relative;
+    
+    color: var(--white);
+    text-decoration: none;
+    text-shadow: none;
+    background-color: var(--level);
+    
+    width: 16rem;
+    height: 3.5rem;
+    
+    align-items: center;
+    justify-content: center;
+    
+    flex-direction: column;
+    
+    border-radius: 0.5rem;
+    
+    touch-action: manipulation;
+    
+    transition: background-color ease 0.05s, color ease 0.05s;
+}
+
+
+.sort:hover {
+    background-color: var(--level-hover);
+}
+
+
+.sort:active {
+    background-color: var(--level-pressed);
+}
+
+
+.sort span {
+    position: absolute;
+    left: 1rem;
+    font-size: 1.25rem;
+}
+
+
+.sort img {
+    position: absolute;
+    right: 1rem;
+    width: 1rem;
+}
+
+
+#levels-results {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    max-height: 20rem;
+    justify-content: start;
+    overflow-x: hidden;
+}
+
+
+.level {
+    display: flex;
+    position: relative;
+    
+    color: var(--white);
+    text-decoration: none;
+    text-shadow: none;
+    background-color: var(--level);
+    
+    width: 100%;
+    min-height: 5rem;
+    
+    align-items: center;
+    justify-content: center;
+    
+    flex-direction: row;
+    
+    outline: 0.15rem solid var(--level-border);
+    border-radius: 0.5rem;
+    
+    touch-action: manipulation;
+    
+    transition: background-color ease 0.05s, color ease 0.05s;
+}
+
+
+.level:hover {
+    background-color: var(--level-hover);
+}
+
+
+.level:active {
+    background-color: var(--level-pressed);
+}
+
+
+.level > :first-child {
+    position: absolute;
+    gap: 0;
+    align-items: start;
+    left: 0.5rem;
+    width: 20rem;
+}
+
+
+.level > :first-child span {
+    margin-bottom: -0.1rem;
+}
+
+
+.level > :first-child > :first-child {
+    width: 100%;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    font-size: 2rem;
+    line-height: 1;
+}
+
+
+.level > :nth-child(2) {
+    position: absolute;
+    gap: 0;
+    align-items: end;
+    right: 0.5rem;
+    width: 6rem;
+}
+
+
+.likes-container {
+    position: relative;
+    width: 100%;
+    align-items: end;
+}
+
+
+.likes-container img {
+    position: absolute;
+    width: 2.5rem;
+    height: 2.5rem;
+    left: 0;
+    
+    background-color: var(--green);
+    
+    -webkit-mask: var(--override, url("assets/icons/thumbs-up.png")) no-repeat center / contain;
+    mask: var(--override, url("assets/icons/thumbs-up.png")) no-repeat center / contain;
+}
+
+
+.likes {
+    gap: 0;
+}
+
+
+.likes > :first-child {
+    margin-bottom: -0.25rem;
+    color: var(--green);
+}
+
+
+.likes > :nth-child(2) {
+    margin-bottom: -0.25rem;
+    color: var(--light-blue);
 }
