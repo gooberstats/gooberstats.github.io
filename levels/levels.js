@@ -35,6 +35,7 @@ for (const [functionName, button] of Object.entries(buttons)) {
             
             const levels = await client[`queryLevels${functionName}`](timeRange.value);
             showLevelList(levels);
+            sortLevels(selectedSortButton);
             
             return;
         } else {
@@ -63,6 +64,7 @@ timeRange.onchange = function(event) {
 searchQueryButton.onclick = async function(event) {
     const levels = await client.queryLevelsSearch(searchQueryInput.value);
     showLevelResults(levels);
+    sortLevels(selectedSortButton);
 };
 
 
