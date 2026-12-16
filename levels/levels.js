@@ -270,8 +270,8 @@ function showLevelInfo(level, ratingPercentage, ratingColor) {
     ratingLabel.style.color = `var(--${ratingColor})`;
     ratingCountLabel.textContent = level["rating_count"];
     
-    timeTrialAnchor.href = `../time-trials?id=${level["id"]}`;
-    creatorAnchor.href = `../players?id=${level["author_id"]}`;
+    timeTrialAnchor.href = `../time-trials/?id=${level["id"]}`;
+    creatorAnchor.href = `../players/?id=${level["author_id"]}`;
     playAnchor.href = `https://jellycade.com/en/games/goober-dash?g_play=${level["id"]}`;
     
     timeTrialAnchor.ariaDisabled = false;

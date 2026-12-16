@@ -20,6 +20,30 @@ userIdOrUsernameInput.oninput = function(event) {
 };
 
 
+function createUserButton(userId, username) {
+    const button = document.createElement("button");
+    button.className = "deep full-width";
+    resultsList.appendChild(button);
+    
+    const usernameLabel = document.createElement("span");
+    usernameLabel.textContent = username;
+    button.appendChild(usernameLabel);
+    
+    button.onclick = async function(event) {
+        if (selectedPlayerButton) {
+            selectedPlayerButton.disabled = false
+        }
+        
+        button.disabled = true;
+        selectedPlayerButton = button;
+        
+        showPlayerInfo(userId);
+    };
+    
+    return button;
+}
+
+
 searchButton.onclick = async function(event) {
     if (searchButton.disabled) {
         return;
@@ -46,24 +70,7 @@ searchButton.onclick = async function(event) {
         
         addedUserIds.push(userId);
         
-        const button = document.createElement("button");
-        button.className = "deep full-width";
-        resultsList.appendChild(button);
-        
-        const usernameLabel = document.createElement("span");
-        usernameLabel.textContent = username;
-        button.appendChild(usernameLabel);
-        
-        button.onclick = async function(event) {
-            if (selectedPlayerButton) {
-                selectedPlayerButton.disabled = false
-            }
-            
-            button.disabled = true;
-            selectedPlayerButton = button;
-            
-            showPlayerInfo(userId);
-        };
+        createUserButton(userId, username);
     }
     
     searchButton.disabled = false;
@@ -233,9 +240,6 @@ function createAward(awardName, awardData) {
 }
 
 
-generateGoober(gooberCanvas);
-
-
 downloadGooberButton.onclick = function(event) {
     const dataUrl = gooberCanvas.toDataURL("image/png");
     const link = document.createElement("a");
@@ -245,3 +249,21 @@ downloadGooberButton.onclick = function(event) {
     
     link.click();
 };
+
+
+const urlSearchParams = new URLSearchParams(window.location.search);
+
+if (urlSearchParams.has("id")) {
+    const userId = urlSearchParams.get("id");
+    
+    if (isValidUuid(userId)) {
+        const result = await client.getUsers([userId]);
+        const username = result[0]["display_name"];
+        
+        addedUserIds.push(userId);
+        
+        createUserButton(userId, username).onclick();
+    }
+} else {
+    generateGoober(gooberCanvas);
+}
