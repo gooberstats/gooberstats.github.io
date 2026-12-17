@@ -127,7 +127,7 @@ body > div {
     
     left: 0;
     
-    background-image: linear-gradient(#31223c 0%, #e35277 54.3186%, #ffa1a1 100%);
+    background-image: var(--gradient);
     background-repeat: repeat;
     
     pointer-events: none;
@@ -145,7 +145,7 @@ body > div {
     
     left: 0;
     
-    background-image: url("assets/background/tiling_background2.png");
+    background-image: var(--tiling);
     background-repeat: repeat;
     
     opacity: 0.1;
@@ -163,7 +163,7 @@ body > div {
     
     left: -100%;
     
-    background-image: url("assets/background/clouds.png"), url("assets/background/horizon-x.png");
+    background-image: var(--clouds), var(--horizon);
     background-position: top center, bottom center;
     background-repeat: repeat-x, repeat-x;
     
