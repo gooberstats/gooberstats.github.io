@@ -209,21 +209,23 @@ async function showPlayerInfo(userId) {
     
     pastSeasonsGrid.replaceChildren([]);
     for (const record of records) {
-        const recordButton = document.createElement("button");
-        recordButton.className = "deep square";
+        const recordAnchor = document.createElement("a");
+        recordAnchor.className = "deep square";
+        
+        recordAnchor.href = `../crowns/?season=${record["season"]}&leaderboard=global`
         
         if (record["rank"] == 1) {
-            recordButton.style = "--color: var(--yellow); --dark-color: var(--dark-yellow)";
+            recordAnchor.style = "--color: var(--yellow); --dark-color: var(--dark-yellow)";
         }
         
-        recordButton.innerHTML = `
+        recordAnchor.innerHTML = `
             <img src="../assets/awards/seasonglobal${rankImage(record["rank"])}.png">
             <span>Season ${record["season"]}</span>
             <span>${record["rank"]} place</span>
             <span>${record["score"]} crowns</span>
         `;
         
-        pastSeasonsGrid.appendChild(recordButton);
+        pastSeasonsGrid.appendChild(recordAnchor);
     }
 }
 
