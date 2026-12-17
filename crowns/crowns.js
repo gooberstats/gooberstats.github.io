@@ -23,7 +23,11 @@ function createLeaderboardRecord(record) {
     const anchor = document.createElement("a");
     anchor.className = "leaderboard-player";
     
-    anchor.href = `../players/?id=${record["owner_id"] ?? record["user_id"]}`;
+    if ((!record["owner_id"]) && (!record["user_id"])) {
+        anchor.ariaDisabled = true;
+    } else {
+        anchor.href = `../players/?id=${record["owner_id"] ?? record["user_id"]}`;
+    }
     
     anchor.innerHTML = `
         <span>${record["rank"]}</span>
