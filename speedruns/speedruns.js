@@ -1,4 +1,4 @@
-import { percent, rankImage } from "../helper.js";
+import { percent, rankImage, timeAgo } from "../helper.js";
 
 
 const leaderboardButton = document.getElementById("speedruns-leaderboard");
@@ -33,8 +33,7 @@ leaderboardButton.onclick();
 const data = await (await fetch("https://gist.githubusercontent.com/matrixical/4645c2140e3cfd6d0a664217a660a7d2/raw/speedrun.json")).json();
 const levelsLength = Object.keys(data["levels"]).length;
 
-
-lastUpdatedLabel.textContent = `Last Updated: ${data["lastUpdated"]}`;
+lastUpdatedLabel.textContent = `Last Updated: ${timeAgo(data["lastUpdated"])}`;
 
 const allWorldRecords = [];
 
@@ -105,8 +104,8 @@ for (const [username, levelIndex, time] of worldRecordsSorted) {
         <span style="font-size: 1rem">${username} on ${level["name"]}</span>
         <span></span>
         <span></span>
-        <img src="../assets/awards/seasonglobal${rankImage(1)}.png">
-        <span class="font-subtitle">${time}</span>
+        <img style="right: 6.5rem" src="../assets/awards/seasonglobal${rankImage(1)}.png">
+        <span style="font-size: 1rem; right: 3rem">${timeAgo(time)}</span>
     `;
     
     worldRecordsResults.appendChild(anchor);

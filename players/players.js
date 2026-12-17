@@ -1,6 +1,6 @@
 import { client } from "../client.js";
 import { generateGoober } from "../goober.js";
-import { percent, decimal, isValidUuid, rankImage, setUrlParameter } from "../helper.js";
+import { percent, decimal, isValidUuid, rankImage, setUrlParameter, timeAgo } from "../helper.js";
 
 
 const userIdOrUsernameInput = document.getElementById("players-user-id-or-username");
@@ -31,7 +31,7 @@ function createUserButton(userId, username) {
     
     button.onclick = async function(event) {
         if (selectedPlayerButton) {
-            selectedPlayerButton.disabled = false
+            selectedPlayerButton.disabled = false;
         }
         
         button.disabled = true;
@@ -134,7 +134,7 @@ async function showPlayerInfo(userId) {
     displayNameLabel.textContent = user["display_name"];
     userIdLabel.textContent = user["id"];
     levelLabel.textContent = user["level"];
-    createTimeLabel.textContent = user["create_time"];
+    createTimeLabel.textContent = timeAgo(user["create_time"]);
     currentWinstreakLabel.textContent = user["stats"]["CurrentWinstreak"] ?? "-";
     highestWinstreakLabel.textContent = user["stats"]["Winstreak"] ?? "-";
     gamesLabel.textContent = user["stats"]["GamesPlayed"] ?? "-";
