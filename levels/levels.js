@@ -278,7 +278,7 @@ function showLevelInfo(level) {
     levelIdLabel.textContent = level["id"];
     creatorLabel.textContent = level["author_name"];
     creatorUserIdLabel.textContent = level["author_id"];
-    lastUpdatedLabel.textContent = timeAgo(level["update_time"]);
+    lastUpdatedLabel.textContent = `${timeAgo(level["update_time"])} (${new Date(level["update_time"]).toUTCString()})`;
     playerCountLabel.textContent = level["player_count"];
     themeLabel.textContent = level["theme"].charAt(0).toUpperCase() + level["theme"].slice(1);
     statusLabel.textContent = level["published"] == "Curated" ? "Certified" : level["published"];

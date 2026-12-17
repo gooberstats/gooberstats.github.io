@@ -134,7 +134,7 @@ async function showPlayerInfo(userId) {
     displayNameLabel.textContent = user["display_name"];
     userIdLabel.textContent = user["id"];
     levelLabel.textContent = user["level"];
-    createTimeLabel.textContent = timeAgo(user["create_time"]);
+    createTimeLabel.textContent = `${timeAgo(user["create_time"])} (${new Date(user["create_time"]).toUTCString()})`;
     currentWinstreakLabel.textContent = user["stats"]["CurrentWinstreak"] ?? "-";
     highestWinstreakLabel.textContent = user["stats"]["Winstreak"] ?? "-";
     gamesLabel.textContent = user["stats"]["GamesPlayed"] ?? "-";
