@@ -3,7 +3,8 @@ const backgroundSelect = document.getElementById("background-select");
 
 
 if (backgroundSelect) {
-    const theme = localStorage.getItem("background-theme");
+    const theme = localStorage.getItem("background-theme") ?? "lava";
+    localStorage.setItem("background-theme", backgroundSelect.value);
     backgroundSelect.value = theme
     
     backgroundSelect.onchange = function(event) {
