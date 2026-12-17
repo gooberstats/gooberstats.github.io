@@ -869,3 +869,14 @@ select {
     width: 3rem;
     font-size: 1.5rem;
 }
+
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+
+.button-grid .deep {
+    width: 13rem;
+}
