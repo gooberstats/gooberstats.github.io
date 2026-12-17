@@ -1,0 +1,74 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+    
+    <body>
+        <div id="background"></div>
+        
+        <div id="speedruns">
+            <div class="horizontal full-width">
+                <span class="font-title">Speedruns</span>
+                
+                <a class="deep square" href=".." onclick="event.preventDefault(); history.back();">
+                    <img class="icon" style="--icon: url('assets/icons/back.png')">
+                </a>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Info</span>
+                
+                <div class="no-gap">
+                    <span>Records >50th place are not counted</span>
+                    <span>For each user's records:</span>
+                    <span>added points = 150 / (rank + 0.5 + x)</span>
+                    <span>x = 0.2 * tie count</span>
+                    <span>if tie count = 1 then x = 0</span>
+                </div>
+                
+                <hr>
+                
+                <div class="horizontal full-width">
+                    <button id="speedruns-leaderboard" class="deep">
+                        <img class="icon" style="--icon: url('assets/icons/hourglass.png')">
+                        <span>Leaderboard</span>
+                    </button>
+                    
+                    <button id="speedruns-world-records" class="deep">
+                        <img class="icon" style="--icon: url('assets/icons/trophy.png')">
+                        <span>World Records</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Leaderboard</span>
+                <span id="speedruns-last-updated" class="font-subtitle">Last Updated: </span>
+                
+                <div id="speedruns-leaderboard-results" class="leaderboard full-width"></div>
+                <div id="speedruns-world-records-results" class="leaderboard full-width"></div>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Records</span>
+                
+                <div class="horizontal full-width">
+                    <span id="speedruns-name" class="font-subtitle">Player Name's records</span>
+                    
+                    <a id="speedruns-info" class="deep">
+                        <span>Player Info</span>
+                    </a>
+                </div>
+                
+                <div class="no-gap">
+                    <span id="speedruns-world-records-progress">0/0 World Records (-%)</span>
+                    <span id="speedruns-completed-progress">0/0 Completed (-%)</span>
+                </div>
+                
+                <div id="speedruns-records-results" class="leaderboard full-width"></div>
+            </div>
+        </div>
+        
+        <script src="speedruns.js" type="module"></script>
+    </body>
+</html>

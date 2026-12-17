@@ -34,8 +34,8 @@ function createLeaderboardRecord(record) {
         <span>${record["rank"]}</span>
         <img src="https://flagsapi.com/${JSON.parse(record["metadata"])["country"].toUpperCase()}/flat/64.png">
         <span class="font-subtitle">${record["username"]["value"]}</span>
-        <img src="../assets/awards/seasonglobal${rankImage(record["rank"])}.png">
-        <span class="font-subtitle">${record["score"] * 0.0001}</span>
+        <img style="right: 6.5rem" src="../assets/awards/seasonglobal${rankImage(record["rank"])}.png">
+        <span class="font-subtitle" style="right: 3rem">${record["score"] / 100000}</span>
     `;
     
     results.appendChild(anchor);

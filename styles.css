@@ -203,7 +203,7 @@ div {
 }
 
 
-.font-description.font-description {
+.font-description.font-description.font-description {
     font-size: 0.8rem;
 }
 
@@ -807,7 +807,7 @@ select {
 }
 
 
-.leaderboard > :nth-child(odd).leaderboard-player {
+.leaderboard > :nth-child(even).leaderboard-player {
     background-color: var(--leaderboard2);
 }
 
