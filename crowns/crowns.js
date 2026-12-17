@@ -1,5 +1,5 @@
 import { client } from "../client.js";
-import { countryToFlagEmoji, restrictInput, setUrlParameter } from "../helper.js";
+import { countryToFlagEmoji, rankImage, restrictInput, setUrlParameter } from "../helper.js";
 
 
 const seasonInput = document.getElementById("crowns-season");
