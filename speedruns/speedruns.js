@@ -62,7 +62,7 @@ for (const [userId, user] of Object.entries(data["players"])) {
         infoButton.href = `../players/?id=${userId}`;
         
         worldRecordsProgressLabel.textContent = `${worldRecords.length}/${levelsLength} World Records (${percent.format(worldRecords.length / levelsLength)})`
-        completedProgressLabel.textContent = `${user["records"].length}/${levelsLength} World Records (${percent.format(user["records"].length / levelsLength)})`
+        completedProgressLabel.textContent = `${user["records"].length}/${levelsLength} Completed (${percent.format(user["records"].length / levelsLength)})`
         
         recordsResults.replaceChildren([]);
         
