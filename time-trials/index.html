@@ -1,0 +1,43 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+    
+    <body>
+        <div id="background"></div>
+        
+        <div id="time-trials">
+            <div class="horizontal full-width">
+                <span class="font-title">Time Trials</span>
+                
+                <a class="deep square" href=".." onclick="event.preventDefault(); history.back();">
+                    <img class="icon" style="--icon: url('assets/icons/back.png')">
+                </a>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Search</span>
+                
+                <span class="font-subtitle">Level ID</span>
+                
+                <div class="horizontal full-width">
+                    <input id="time-trials-level-id" class="full-width" type="text" placeholder="Level ID here..." value="b64bfc23-0d66-4b05-8f71-97abbb136f97">
+                    
+                    <button id="time-trials-search" class="deep square">
+                        <img class="icon" style="--icon: url('assets/icons/search.png')">
+                    </button>
+                </div>
+                
+                <span class="font-subtitle">Limit / Player Count</span>
+                <input id="time-trials-limit" class="full-width font-title" type="number" placeholder="Limit here..." value=500 min=1 max="10000">
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Results</span>
+                <div id="time-trials-results" class="leaderboard full-width"></div>
+            </div>
+        </div>
+        
+        <script src="time-trials.js" type="module"></script>
+    </body>
+</html>

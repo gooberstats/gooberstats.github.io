@@ -72,3 +72,22 @@ export function setUrlParameter(parameter, value) {
     url.searchParams.set(parameter, value);
     window.history.replaceState({}, "", url);
 }
+
+
+export function restrictInput(input) {
+    const value = parseInt(input.value);
+    const max = parseInt(input.max);
+    const min = parseInt(input.min);
+    
+    if (input.value == "") {
+        input.value = min;
+    }
+    
+    if (value > max) {
+        input.value = max;
+    }
+    
+    if (value < min) {
+        input.value = min;
+    }
+}

@@ -1,5 +1,5 @@
 import { client } from "../client.js";
-import { countryToFlagEmoji, rankImage, setUrlParameter } from "../helper.js";
+import { countryToFlagEmoji, restrictInput, setUrlParameter } from "../helper.js";
 
 
 const seasonInput = document.getElementById("crowns-season");
@@ -170,22 +170,7 @@ loadCrownLeaderboard();
 
 
 seasonInput.onchange = function(event) {
-    const value = parseInt(seasonInput.value);
-    const max = parseInt(seasonInput.max);
-    const min = parseInt(seasonInput.min);
-    
-    if (seasonInput.value == "") {
-        seasonInput.value = min;
-    }
-    
-    if (value > max) {
-        seasonInput.value = max;
-    }
-    
-    if (value < min) {
-        seasonInput.value = min;
-    }
-    
+    restrictInput(seasonInput);
     loadCrownLeaderboard();
 };
 
