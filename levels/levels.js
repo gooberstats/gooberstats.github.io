@@ -245,6 +245,7 @@ const nameLabel = document.getElementById("goober-maker-name");
 const levelIdLabel = document.getElementById("goober-maker-level-id");
 const creatorLabel = document.getElementById("goober-maker-creator");
 const creatorUserIdLabel = document.getElementById("goober-maker-creator-user-id");
+const createTimeLabel = document.getElementById("goober-maker-create-time");
 const lastUpdatedLabel = document.getElementById("goober-maker-last-updated");
 const playerCountLabel = document.getElementById("goober-maker-player-count");
 const themeLabel = document.getElementById("goober-maker-theme");
@@ -278,6 +279,7 @@ function showLevelInfo(level) {
     levelIdLabel.textContent = level["id"];
     creatorLabel.textContent = level["author_name"];
     creatorUserIdLabel.textContent = level["author_id"];
+    createTimeLabel.textContent = `${timeAgo(level["create_time"])} (${new Date(level["create_time"]).toUTCString()})`;
     lastUpdatedLabel.textContent = `${timeAgo(level["update_time"])} (${new Date(level["update_time"]).toUTCString()})`;
     playerCountLabel.textContent = level["player_count"];
     themeLabel.textContent = level["theme"].charAt(0).toUpperCase() + level["theme"].slice(1);
