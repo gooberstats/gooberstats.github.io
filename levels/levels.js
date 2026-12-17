@@ -1,5 +1,5 @@
 import { client } from "../client.js";
-import { decimal } from "../helper.js";
+import { decimal, isValidUuid, setUrlParameter } from "../helper.js";
 
 
 const buttons = {
@@ -235,7 +235,7 @@ function showLevelList(levels) {
             
             selectedLevelButton = button;
             button.disabled = true;
-            showLevelInfo(level, ratingPercentage, ratingColor);
+            showLevelInfo(level);
         };
     }
 }
@@ -258,7 +258,22 @@ const creatorAnchor = document.getElementById("goober-maker-creator-anchor");
 const playAnchor = document.getElementById("goober-maker-play-anchor");
 
 
-function showLevelInfo(level, ratingPercentage, ratingColor) {
+function showLevelInfo(level) {
+    setUrlParameter("id", level["id"]);
+    
+    const ratingPercentage = "rating" in level ? (25 * (level["rating"] - 1)) : "";
+    let ratingColor = "light-blue";
+    
+    if (ratingPercentage) {
+        if (ratingPercentage >= 70) {
+            ratingColor = "positive";
+        } else if (ratingPercentage >= 50) {
+            ratingColor = "medium";
+        } else if (ratingPercentage > 0){
+            ratingColor = "negative";
+        }
+    }
+    
     nameLabel.textContent = level["name"];
     levelIdLabel.textContent = level["id"];
     creatorLabel.textContent = level["author_name"];
@@ -279,4 +294,17 @@ function showLevelInfo(level, ratingPercentage, ratingColor) {
     timeTrialAnchor.ariaDisabled = false;
     creatorAnchor.ariaDisabled = false;
     playAnchor.ariaDisabled = false;
+}
+
+
+const urlSearchParams = new URLSearchParams(window.location.search);
+
+if (urlSearchParams.has("id")) {
+    const levelId = urlSearchParams.get("id");
+    
+    if (isValidUuid(levelId)) {
+        const levelSearch = await client.queryLevelsSearch(levelId);
+        const level = levelSearch[0];
+        showLevelInfo(level);
+    }
 }

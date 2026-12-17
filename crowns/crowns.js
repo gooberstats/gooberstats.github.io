@@ -1,5 +1,5 @@
 import { client } from "../client.js";
-import { countryToFlagEmoji, rankImage } from "../helper.js";
+import { countryToFlagEmoji, rankImage, setUrlParameter } from "../helper.js";
 
 
 const seasonInput = document.getElementById("crowns-season");
@@ -47,6 +47,9 @@ const corrections = (await (await fetch("https://gist.githubusercontent.com/matr
 async function loadCrownLeaderboard() {
     const season = seasonInput.value;
     const leaderboardType = leaderboardSelect.value;
+    
+    setUrlParameter("season", season);
+    setUrlParameter("leaderboard", leaderboardType);
     
     results.replaceChildren([]);
     
@@ -149,6 +152,23 @@ async function loadCrownLeaderboard() {
 }
 
 
+const urlSearchParams = new URLSearchParams(window.location.search);
+
+
+if (urlSearchParams.has("season")) {
+    const season = urlSearchParams.get("season");
+    seasonInput.value = season;
+}
+
+if (urlSearchParams.has("leaderboard")) {
+    const leaderboard = urlSearchParams.get("leaderboard");
+    leaderboardSelect.value = leaderboard;
+}
+
+
+loadCrownLeaderboard();
+
+
 seasonInput.onchange = function(event) {
     const value = parseInt(seasonInput.value);
     const max = parseInt(seasonInput.max);
@@ -171,6 +191,3 @@ seasonInput.onchange = function(event) {
 
 
 leaderboardSelect.onchange = loadCrownLeaderboard;
-
-
-loadCrownLeaderboard();

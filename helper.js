@@ -65,3 +65,10 @@ export function countryToFlagEmoji(code) {
     const offset = 127397;
     return [...code].map((character) => String.fromCodePoint(character.charCodeAt() + offset)).join("");
 }
+
+
+export function setUrlParameter(parameter, value) {
+    const url = new URL(window.location.href);
+    url.searchParams.set(parameter, value);
+    window.history.replaceState({}, "", url);
+}

@@ -1,6 +1,6 @@
 import { client } from "../client.js";
 import { generateGoober } from "../goober.js";
-import { percent, decimal, isValidUuid, rankImage } from "../helper.js";
+import { percent, decimal, isValidUuid, rankImage, setUrlParameter } from "../helper.js";
 
 
 const userIdOrUsernameInput = document.getElementById("players-user-id-or-username");
@@ -126,6 +126,8 @@ const awardDescriptions = await (await fetch("../assets/awards/descriptions.json
 
 
 async function showPlayerInfo(userId) {
+    setUrlParameter("id", userId);
+    
     const user = await client.getFullUser(userId);
     
     usernameLabel.textContent = user["username"];
