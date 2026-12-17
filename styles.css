@@ -52,6 +52,11 @@
     --negative: #ff7393;
     
     --light-blue: #90befb;
+    
+    /* Leaderboard */
+    --leaderboard: #0e2a57;
+    --leaderboard2: #05386c;
+    --leaderboard-hover: #0f60b3;
 }
 
 
@@ -203,7 +208,7 @@ div {
 }
 
 
-.horizontal {
+.horizontal.horizontal {
     flex-direction: row;
 }
 
@@ -789,4 +794,78 @@ select {
 .likes > :nth-child(2) {
     margin-bottom: -0.25rem;
     color: var(--light-blue);
+}
+
+
+.leaderboard {
+    gap: 0;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    max-height: 40rem;
+    justify-content: start;
+    overflow-x: hidden;
+}
+
+
+.leaderboard > :nth-child(odd).leaderboard-player {
+    background-color: var(--leaderboard2);
+}
+
+
+.leaderboard-player {
+    display: flex;
+    position: relative;
+    
+    width: 100%;
+    min-height: 2.5rem;
+    flex-direction: row;
+    
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    
+    padding-left: 1rem;
+    padding-right: 1rem;
+    
+    background-color: var(--leaderboard);
+    text-decoration: none;
+}
+
+
+.leaderboard-player.leaderboard-player:hover {
+    background-color: var(--leaderboard-hover);
+}
+
+
+.leaderboard-player span {
+    color: var(--white);
+}
+
+
+.leaderboard-player > :first-child {
+    position: absolute;
+    left: 1rem;
+    font-size: 1.5rem;
+}
+
+
+.leaderboard-player > :nth-child(2) {
+    position: absolute;
+    left: 4.5rem;
+    height: 2.5rem;
+}
+
+
+.leaderboard-player > :nth-child(4) {
+    position: absolute;
+    right: 4.5rem;
+    height: 2rem;
+}
+
+
+.leaderboard-player > :nth-child(5) {
+    position: absolute;
+    right: 1rem;
+    width: 3rem;
+    font-size: 1.5rem;
 }

@@ -57,3 +57,11 @@ export function rankImage(rank) {
     
     return rankImage;
 }
+
+
+export function countryToFlagEmoji(code) {
+    code = code.toUpperCase();
+    
+    const offset = 127397;
+    return [...code].map((character) => String.fromCodePoint(character.charCodeAt() + offset)).join("");
+}

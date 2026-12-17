@@ -1,0 +1,40 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="../styles.css">
+    </head>
+    
+    <body>
+        <div id="background"></div>
+        
+        <div id="crowns">
+            <div class="horizontal full-width">
+                <span class="font-title">Crowns</span>
+                
+                <a class="deep square" href=".." onclick="event.preventDefault(); history.back();">
+                    <img class="icon" style="--icon: url('assets/icons/back.png')">
+                </a>
+            </div>
+            
+            <div class="panel">
+                <span class="font-title">Leaders</span>
+                
+                <div class="horizontal full-width">
+                    <div class="horizontal">
+                        <span class="font-title">Season</span>
+                        <input id="crowns-season" class="full-width font-title text-left" type="number" placeholder="Season..." value=1 min=1>
+                    </div>
+                    
+                    <select id="crowns-leaderboard">
+                        <option value="global">Global</option>
+                    </select>
+                </div>
+                
+                <hr>
+                
+                <div id="crowns-results" class="leaderboard full-width"></div>
+            </div>
+        </div>
+        
+        <script src="crowns.js" type="module"></script>
+    </body>
+</html>
