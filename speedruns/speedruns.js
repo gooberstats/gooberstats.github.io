@@ -34,24 +34,6 @@ const data = await (await fetch("https://gist.githubusercontent.com/matrixical/4
 const levelsLength = Object.keys(data["levels"]).length;
 
 
-function createRecordPlain(rank, text, info, href, parent, textSize = "font-subtitle") {
-    const anchor = document.createElement("a");
-    anchor.className = "leaderboard-player";
-    
-    anchor.href = href
-    
-    anchor.innerHTML = `
-        <span class="${textSize}">${text}</span>
-        <span></span>
-        <span></span>
-        <img src="../assets/awards/seasonglobal${rankImage(rank)}.png">
-        <span class="font-subtitle">${info}</span>
-    `;
-    
-    parent.appendChild(anchor);
-}
-
-
 lastUpdatedLabel.textContent = `Last Updated: ${data["lastUpdated"]}`;
 
 const allWorldRecords = [];
@@ -88,13 +70,20 @@ for (const [userId, user] of Object.entries(data["players"])) {
         for (const record of user["records"]) {
             const level = data["levels"][record[0]];
             
-            createRecordPlain(
-                record[1],
-                `${level["name"]} by ${level["creator"]}`,
-                record[1],
-                `../time-trials/?id=${level["uuid"]}`,
-                recordsResults,
-            );
+            const anchor = document.createElement("a");
+            anchor.className = "leaderboard-player";
+            
+            anchor.href = `../time-trials/?id=${level["uuid"]}`;
+            
+            anchor.innerHTML = `
+                <span style="font-size: 1rem">${level["name"]} by ${level["creator"]}</span>
+                <span></span>
+                <span></span>
+                <img src="../assets/awards/seasonglobal${rankImage(record[1])}.png">
+                <span class="font-subtitle">${record[1]}</span>
+            `;
+            
+            recordsResults.appendChild(anchor);
         }
     };
 }
@@ -107,12 +96,18 @@ const worldRecordsSorted = allWorldRecords.sort(([username1, level1, time1], [us
 for (const [username, levelIndex, time] of worldRecordsSorted) {
     const level = data["levels"][levelIndex];
     
-    createRecordPlain(
-        1,
-        `${username} on ${level["name"]}`,
-        time,
-        `../time-trials/?id=${level["uuid"]}`,
-        worldRecordsResults,
-        "font-description",
-    );
+    const anchor = document.createElement("a");
+    anchor.className = "leaderboard-player";
+    
+    anchor.href = `../time-trials/?id=${level["uuid"]}`;
+    
+    anchor.innerHTML = `
+        <span style="font-size: 1rem">${username} on ${level["name"]}</span>
+        <span></span>
+        <span></span>
+        <img src="../assets/awards/seasonglobal${rankImage(1)}.png">
+        <span class="font-subtitle">${time}</span>
+    `;
+    
+    worldRecordsResults.appendChild(anchor);
 }
